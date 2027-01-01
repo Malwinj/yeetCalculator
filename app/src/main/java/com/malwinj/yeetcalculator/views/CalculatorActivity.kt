@@ -52,6 +52,7 @@ import com.malwinj.yeetcalculator.adapters.InlineHistoryAdapter
 import com.malwinj.yeetcalculator.floating.FloatingCalcActivity
 import com.malwinj.yeetcalculator.utils.copyToClipboard
 import com.malwinj.yeetcalculator.utils.getScreenOrientation
+import com.malwinj.yeetcalculator.utils.getThemeColor
 import com.malwinj.yeetcalculator.utils.hideLayoutWithAnimationF
 import com.malwinj.yeetcalculator.utils.setVibOnClick
 import com.malwinj.yeetcalculator.utils.showLayoutWithAnimationF
