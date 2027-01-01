@@ -19,7 +19,7 @@ class InlineHistoryAdapter(private val onUseExpression: (String) -> Unit) :
     private val differ = AsyncListDiffer(this, HISTORY_DIFF)
 
     fun show(newItems: List<HistoryItem>, onCommitted: (() -> Unit)? = null) {
-        differ.submitList(newItems.toList(), onCommitted)
+        differ.submitList(newItems.toList(), onCommitted?.let { callback -> Runnable { callback() } })
     }
 
     fun refreshDisplay() {

@@ -373,9 +373,10 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
         inlineHistoryList.adapter = inlineHistoryAdapter
         inlineHistoryList.isNestedScrollingEnabled = false
 
-        Calc.m_history.histViewModel?.histArrList?.observe(this) {
-            inlineHistoryAdapter.show(it)
-            inlineHistoryList.scrollToPosition(0)
+        Calc.m_history.histViewModel?.histArrList?.observe(this) { items ->
+            inlineHistoryAdapter.show(items) {
+                inlineHistoryList.scrollToPosition(0)
+            }
         }
         Calc.m_history.histViewModel?.listCount?.observe(this) {
             Calc.m_history.histViewModel?.histArrList?.value = Calc.m_history.getHistoryItems()
