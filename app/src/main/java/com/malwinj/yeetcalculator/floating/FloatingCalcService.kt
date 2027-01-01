@@ -202,7 +202,7 @@ class FloatingCalcService : Service() {
         } catch (e: RuntimeException) {
             try { windowManager.removeView(view) } catch (_: RuntimeException) { }
             window = null
-            Log.w("yetCalc", "Floating calculator could not be shown", e)
+            Log.w("YeetCalculator", "Floating calculator could not be shown", e)
             stopSelf()
             return
         }
