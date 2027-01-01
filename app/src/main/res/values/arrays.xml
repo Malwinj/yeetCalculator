@@ -10,4 +10,17 @@
         <item>Discrete</item>
         <item>Statistics</item>
         <item>Special</item>
-    </string-array></resources>
+    </string-array>
+
+    <string-array name="calcmode_descriptions">
+        <item>Roots, trigonometry and constants</item>
+        <item>Exponents, powers and growth</item>
+        <item>Inverse and reciprocal functions</item>
+        <item>Hyperbolic function family</item>
+        <item>Inverse hyperbolic functions</item>
+        <item>Derivatives, integrals and differences</item>
+        <item>Combinatorics and number sequences</item>
+        <item>Summation, products and averages</item>
+        <item>Gamma, error and special functions</item>
+    </string-array>
+</resources>

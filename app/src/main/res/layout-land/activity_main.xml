@@ -89,21 +89,25 @@
         app:keypadColumns="11"
         app:keypadPill="true">
 
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/calcmodeDropdown"
+        
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/scientificModeButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:layout_keypadSpan="2"
-            style="@style/OthModeSelector">
-
-            <AutoCompleteTextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                style="@style/AutoCompleteTVThemeLand"
-                android:fontFamily="@font/nunitosans"
-                android:inputType="none" />
-
-        </com.google.android.material.textfield.TextInputLayout>
+            android:fontFamily="@font/nunitosans"
+            style="@style/SpecialButtons"
+            android:text="01 BASIC"
+            android:textSize="12sp"
+            android:backgroundTint="?attr/altButtonBgColor"
+            android:textColor="?attr/altButtonTextColor"
+            app:icon="@drawable/ic_drop_down_24"
+            app:iconGravity="textEnd"
+            app:iconSize="16dp"
+            app:iconTint="?attr/calcTextDefaultColor"
+            app:strokeColor="?attr/modeBorderColor"
+            app:strokeWidth="1dp"
+            app:rippleColor="?attr/altButtonClickedColor" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/gradbutton"
@@ -141,21 +145,25 @@
             android:textColor="?attr/altButtonTextColor"
             app:rippleColor="?attr/altButtonClickedColor" />
 
-        <com.google.android.material.textfield.TextInputLayout
-            android:id="@+id/varModeDropdown"
+        
+        <com.google.android.material.button.MaterialButton
+            android:id="@+id/varModeButton"
             android:layout_width="match_parent"
             android:layout_height="wrap_content"
             app:layout_keypadSpan="2"
-            style="@style/OthModeSelector">
-
-            <AutoCompleteTextView
-                android:layout_width="match_parent"
-                android:layout_height="wrap_content"
-                style="@style/AutoCompleteTVThemeLand"
-                android:fontFamily="@font/nunitosans"
-                android:inputType="none" />
-
-        </com.google.android.material.textfield.TextInputLayout>
+            android:fontFamily="@font/nunitosans"
+            style="@style/SpecialButtons"
+            android:text="VAR x"
+            android:textSize="12sp"
+            android:backgroundTint="?attr/altButtonBgColor"
+            android:textColor="?attr/altButtonTextColor"
+            app:icon="@drawable/ic_drop_down_24"
+            app:iconGravity="textEnd"
+            app:iconSize="16dp"
+            app:iconTint="?attr/calcTextDefaultColor"
+            app:strokeColor="?attr/modeBorderColor"
+            app:strokeWidth="1dp"
+            app:rippleColor="?attr/altButtonClickedColor" />
 
         <com.google.android.material.button.MaterialButton
             android:id="@+id/spacebutton"

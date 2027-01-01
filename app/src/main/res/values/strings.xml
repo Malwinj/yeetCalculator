@@ -1,6 +1,11 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">yeetCalculator</string>
+    <string name="scientific_page_picker_title">Scientific functions</string>
+    <string name="scientific_page_picker_hint">Choose a function group. Your current expression stays in place.</string>
+    <string name="scientific_page_picker_description">Choose a scientific function group</string>
+    <string name="variable_picker_title">Choose variable</string>
+    <string name="choose_variable_content_description">Choose variable symbol. Current variable: %1$s</string>
     <string name="app_version_summary">Version %1$s · build %2$d</string>
     <string name="ac_buttontext">AC</string>
     <string name="backspacebt_text" translatable="false">\u232b</string>

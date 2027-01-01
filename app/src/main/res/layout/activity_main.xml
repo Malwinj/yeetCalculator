@@ -422,26 +422,12 @@
                 <com.malwinj.yeetcalculator.widget.KeypadLayout
                     android:layout_width="match_parent"
                     android:layout_height="match_parent"
-                    android:paddingTop="46dp"
+                    android:paddingTop="94dp"
                     android:paddingHorizontal="8dp"
                     android:paddingBottom="6dp"
                     app:keypadColumns="4">
 
-                    <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/calcmodeDropdown"
-                        android:layout_width="match_parent"
-                        android:layout_height="wrap_content"
-                        style="@style/OthModeSelector">
-
-                        <AutoCompleteTextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            style="@style/AutoCompleteTVThemePort"
-                            android:fontFamily="@font/nunitosans"
-                            android:inputType="none" />
-
-                    </com.google.android.material.textfield.TextInputLayout>
-
+                    
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/gradbutton"
                         android:layout_width="match_parent"
@@ -532,20 +518,26 @@
                         android:text="x"
                         android:textSize="24sp" />
 
-                    <com.google.android.material.textfield.TextInputLayout
-                        android:id="@+id/varModeDropdown"
+                    
+                    <com.google.android.material.button.MaterialButton
+                        android:id="@+id/varModeButton"
                         android:layout_width="match_parent"
                         android:layout_height="wrap_content"
-                        style="@style/OthModeSelector">
-
-                        <AutoCompleteTextView
-                            android:layout_width="match_parent"
-                            android:layout_height="wrap_content"
-                            style="@style/AutoCompleteTVThemePort"
-                            android:fontFamily="@font/nunitosans"
-                            android:inputType="none" />
-
-                    </com.google.android.material.textfield.TextInputLayout>
+                        android:fontFamily="@font/nunitosans"
+                        style="@style/SpecialButtons"
+                        android:text="VAR  x"
+                        android:textSize="12sp"
+                        android:minWidth="0dp"
+                        android:minHeight="0dp"
+                        android:insetLeft="0dp"
+                        android:insetRight="0dp"
+                        android:insetTop="0dp"
+                        android:insetBottom="0dp"
+                        app:icon="@drawable/ic_drop_down_24"
+                        app:iconGravity="textEnd"
+                        app:iconSize="16dp"
+                        app:iconTint="?attr/calcTextDefaultColor"
+                        app:rippleColor="?attr/altButtonClickedColor" />
 
                     <com.google.android.material.button.MaterialButton
                         android:id="@+id/tanbutton"
@@ -619,6 +611,37 @@
                         android:textSize="24sp" />
 
                 </com.malwinj.yeetcalculator.widget.KeypadLayout>
+
+            <com.google.android.material.button.MaterialButton
+                android:id="@+id/scientificModeButton"
+                android:layout_width="match_parent"
+                android:layout_height="40dp"
+                android:layout_gravity="top"
+                android:layout_marginTop="48dp"
+                android:layout_marginHorizontal="12dp"
+                android:fontFamily="@font/nunitosans"
+                android:gravity="center_vertical|start"
+                android:paddingStart="14dp"
+                android:text="01  BASIC"
+                android:textSize="14sp"
+                android:textStyle="bold"
+                android:minWidth="0dp"
+                android:minHeight="0dp"
+                android:insetLeft="0dp"
+                android:insetRight="0dp"
+                android:insetTop="0dp"
+                android:insetBottom="0dp"
+                android:backgroundTint="?attr/altButtonBgColor"
+                android:textColor="?attr/calcTextDefaultColor"
+                android:contentDescription="@string/scientific_page_picker_description"
+                style="@style/SpecialButtons"
+                app:icon="@drawable/ic_drop_down_24"
+                app:iconGravity="textEnd"
+                app:iconSize="18dp"
+                app:iconTint="?attr/calcTextDefaultColor"
+                app:strokeColor="?attr/modeBorderColor"
+                app:strokeWidth="1dp"
+                app:rippleColor="?attr/altButtonClickedColor" />
         </FrameLayout>
 
         <!-- Lines for drop arrow -->

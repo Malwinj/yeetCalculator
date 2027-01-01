@@ -4,15 +4,19 @@ import android.animation.ObjectAnimator
 import android.app.Activity
 import android.content.Intent
 import android.content.res.Configuration
+import android.content.res.ColorStateList
 import android.graphics.Typeface
 import android.os.Bundle
 import android.view.View
 import android.view.MotionEvent
-import android.widget.ArrayAdapter
-import android.widget.AutoCompleteTextView
+import android.view.Gravity
+import android.view.ViewGroup
 import android.widget.FrameLayout
 import android.widget.ImageView
 import android.widget.LinearLayout
+import android.widget.GridLayout
+import android.widget.ScrollView
+import android.widget.TextView
 import androidx.activity.OnBackPressedCallback
 import androidx.activity.result.ActivityResultLauncher
 import androidx.activity.result.contract.ActivityResultContracts
@@ -23,7 +27,8 @@ import androidx.lifecycle.ViewModelProvider
 import androidx.recyclerview.widget.LinearLayoutManager
 import androidx.recyclerview.widget.RecyclerView
 import com.google.android.material.button.MaterialButton
-import com.google.android.material.textfield.TextInputLayout
+import com.google.android.material.card.MaterialCardView
+import com.google.android.material.dialog.MaterialAlertDialogBuilder
 import com.google.android.material.textview.MaterialTextView
 import kotlinx.coroutines.CoroutineScope
 import kotlinx.coroutines.Dispatchers
@@ -85,8 +90,8 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
     private lateinit var othconstbt: MaterialButton
     private lateinit var varBt: MaterialButton
 
-    private lateinit var varSelector: TextInputLayout
-    private lateinit var calcModeSelector: TextInputLayout
+    private lateinit var varModeButton: MaterialButton
+    private lateinit var scientificModeButton: MaterialButton
 
     private lateinit var angleconvbt: MaterialButton
     private lateinit var factbt: MaterialButton
@@ -491,65 +496,234 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
 
     private fun setupVarModeSelector(){
         varBt = findViewById(R.id.varbutton)
+        varModeButton = findViewById(R.id.varModeButton)
 
-        varSelector = findViewById(R.id.varModeDropdown)
-        variable_charlist.addAll(getString(R.string.alphabets).split(",") as ArrayList<String>)
-        val specialSymList = getString(R.string.specialsym).split(",") as ArrayList<String>
+        variable_charlist.clear()
+        variable_charlist.addAll(getString(R.string.alphabets).split(","))
+        variable_charlist.addAll(getString(R.string.specialsym).split(","))
 
-        variable_charlist.addAll(specialSymList)
+        val defaultIndex = variable_charlist.indexOf("x").takeIf { it >= 0 } ?: 0
+        val selectedIndex = mviewModel.varModePos
+            ?.takeIf { it in variable_charlist.indices }
+            ?: defaultIndex
 
-        val varTV = (varSelector.editText as? AutoCompleteTextView)
+        mviewModel.varModePos = selectedIndex
+        varBt.text = variable_charlist[selectedIndex]
+        updateVariableModeButton()
+        varModeButton.setOnClickListener { showVariablePicker() }
+    }
 
-        val varadapter = ArrayAdapter(this, R.layout.list_item_alt, variable_charlist)
-        varTV?.setAdapter(varadapter)
+    private fun updateVariableModeButton(){
+        val current = varBt.text.toString()
+        varModeButton.text = "VAR  $current"
+        varModeButton.contentDescription = getString(R.string.choose_variable_content_description, current)
+    }
 
-        varTV?.setOnItemClickListener { parent, view, position, id ->
-            val selectedItem = varadapter.getItem(position)
+    private fun showVariablePicker(){
+        val grid = GridLayout(this).apply {
+            columnCount = 4
+            setPadding(dp(4), dp(6), dp(4), dp(6))
+        }
+        val scroll = ScrollView(this).apply {
+            isFillViewport = true
+            addView(grid, ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ))
+        }
+        val dialog = MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.variable_picker_title)
+            .setView(scroll)
+            .setNegativeButton(android.R.string.cancel, null)
+            .create()
 
-            varBt.text = selectedItem
-            mviewModel.varModePos = position
-            varTV.setText(selectedItem, false)
+        val accent = getThemeColor(R.attr.calcTextDefaultColor)
+        val foreground = getThemeColor(R.attr.textExpressionColor)
+        val surface = getThemeColor(R.attr.altButtonBgColor)
+        val selectedSurface = getThemeColor(R.attr.altButtonClickedColor)
+        val border = getThemeColor(R.attr.modeBorderColor)
+        val selectedIndex = mviewModel.varModePos ?: -1
+
+        variable_charlist.forEachIndexed { index, symbol ->
+            val selected = index == selectedIndex
+            val key = MaterialButton(this).apply {
+                text = symbol
+                textSize = 17f
+                typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+                setTextColor(if(selected) accent else foreground)
+                backgroundTintList = ColorStateList.valueOf(if(selected) selectedSurface else surface)
+                strokeWidth = dp(1)
+                strokeColor = ColorStateList.valueOf(if(selected) accent else border)
+                cornerRadius = dp(12)
+                minWidth = 0
+                minHeight = 0
+                insetTop = 0
+                insetBottom = 0
+                insetLeft = 0
+                insetRight = 0
+                setOnClickListener {
+                    mviewModel.varModePos = index
+                    varBt.text = symbol
+                    updateVariableModeButton()
+                    dialog.dismiss()
+                }
+            }
+            val params = GridLayout.LayoutParams(
+                GridLayout.spec(index / 4, 1),
+                GridLayout.spec(index % 4, 1, 1f)
+            ).apply {
+                width = 0
+                height = dp(52)
+                setMargins(dp(4), dp(4), dp(4), dp(4))
+            }
+            grid.addView(key, params)
         }
 
-        if(mviewModel.varModePos != null){
-            varBt.text = variable_charlist[mviewModel.varModePos!!]
-            varTV?.setText(variable_charlist[mviewModel.varModePos!!], false)
-        }
-        else{
-            varTV?.setText("x", false)
-        }
+        val maxHeight = (resources.displayMetrics.heightPixels * 0.48f).toInt()
+        scroll.layoutParams = ViewGroup.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            maxHeight
+        )
+        dialog.show()
     }
 
     private fun setupCalcModeSelector(){
-        calcModeSelector = findViewById(R.id.calcmodeDropdown)
+        scientificModeButton = findViewById(R.id.scientificModeButton)
 
-        val calcModeAdapter = ArrayAdapter.createFromResource(this,
-            R.array.calcmode_array,
-            R.layout.list_item_alt
-        )
-
-        val calcModeTV = (calcModeSelector.editText as? AutoCompleteTextView)
-
-        calcModeTV?.setAdapter(calcModeAdapter)
-
-        calcModeTV?.setOnItemClickListener { parent, view, position, id ->
-            val selectedItem = calcModeAdapter.getItem(position)
-
-            calcModeTV.setText(selectedItem, false)
-            mviewModel.calcModePos = position
-            mviewModel.calcMode = CalcMode.getMode(selectedItem.toString())
-            calcModeSetter()
+        mviewModel.calcModePos?.let { savedIndex ->
+            mviewModel.calcMode = CalcMode.values().getOrNull(savedIndex) ?: CalcMode.FIRSTMODE
         }
+        mviewModel.calcModePos = mviewModel.calcMode.ordinal
 
-        if(mviewModel.calcModePos != null){
-            calcModeTV?.setText(resources.getStringArray(R.array.calcmode_array)[mviewModel.calcModePos!!], false)
-            calcModeSetter()
-        }
-        else{
-            calcModeTV?.setText(resources.getStringArray(R.array.calcmode_array)[0], false)
-            calcModeSetter()
-        }
+        scientificModeButton.setOnClickListener { showCalcModePicker() }
+        updateScientificModeButton()
     }
+
+    private fun updateScientificModeButton(){
+        val mode = mviewModel.calcMode
+        val pageNumber = (mode.ordinal + 1).toString().padStart(2, '0')
+        scientificModeButton.text = "$pageNumber  ${mode.label.uppercase()}"
+        scientificModeButton.contentDescription = getString(R.string.scientific_page_picker_description)
+    }
+
+    private fun showCalcModePicker(){
+        val labels = resources.getStringArray(R.array.calcmode_array)
+        val descriptions = resources.getStringArray(R.array.calcmode_descriptions)
+        val grid = GridLayout(this).apply {
+            columnCount = 2
+            setPadding(dp(4), dp(6), dp(4), dp(6))
+        }
+        val content = LinearLayout(this).apply {
+            orientation = LinearLayout.VERTICAL
+        }
+        val hint = TextView(this).apply {
+            text = getString(R.string.scientific_page_picker_hint)
+            textSize = 12f
+            setTextColor(getThemeColor(R.attr.textResultColor))
+            setPadding(dp(10), dp(6), dp(10), dp(10))
+        }
+        content.addView(hint)
+        content.addView(grid, LinearLayout.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            ViewGroup.LayoutParams.WRAP_CONTENT
+        ))
+        val scroll = ScrollView(this).apply {
+            isFillViewport = true
+            addView(content, ViewGroup.LayoutParams(
+                ViewGroup.LayoutParams.MATCH_PARENT,
+                ViewGroup.LayoutParams.WRAP_CONTENT
+            ))
+        }
+        val dialog = MaterialAlertDialogBuilder(this)
+            .setTitle(R.string.scientific_page_picker_title)
+            .setView(scroll)
+            .setNegativeButton(android.R.string.cancel, null)
+            .create()
+
+        val accent = getThemeColor(R.attr.calcTextDefaultColor)
+        val foreground = getThemeColor(R.attr.textExpressionColor)
+        val secondary = getThemeColor(R.attr.textResultColor)
+        val surface = getThemeColor(R.attr.boxBackgroundColor)
+        val selectedSurface = getThemeColor(R.attr.altButtonClickedColor)
+        val border = getThemeColor(R.attr.modeBorderColor)
+        val currentIndex = mviewModel.calcMode.ordinal
+
+        labels.forEachIndexed { index, label ->
+            val selected = index == currentIndex
+            val card = MaterialCardView(this).apply {
+                radius = dp(14).toFloat()
+                cardElevation = 0f
+                strokeWidth = dp(if(selected) 2 else 1)
+                setStrokeColor(ColorStateList.valueOf(if(selected) accent else border))
+                setCardBackgroundColor(if(selected) selectedSurface else surface)
+                setRippleColor(ColorStateList.valueOf(accent))
+                isClickable = true
+                isFocusable = true
+                contentDescription = "$label scientific functions"
+            }
+
+            val cardContent = LinearLayout(this).apply {
+                orientation = LinearLayout.VERTICAL
+                gravity = Gravity.CENTER_VERTICAL
+                setPadding(dp(12), dp(8), dp(12), dp(8))
+            }
+            val number = TextView(this).apply {
+                text = (index + 1).toString().padStart(2, '0')
+                textSize = 11f
+                typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+                setTextColor(accent)
+            }
+            val title = TextView(this).apply {
+                text = label
+                textSize = 16f
+                maxLines = 1
+                typeface = Typeface.create("sans-serif-medium", Typeface.NORMAL)
+                setTextColor(if(selected) accent else foreground)
+            }
+            val description = TextView(this).apply {
+                text = descriptions.getOrElse(index) { "" }
+                textSize = 11f
+                maxLines = 1
+                setTextColor(secondary)
+            }
+            cardContent.addView(number)
+            cardContent.addView(title)
+            cardContent.addView(description)
+            card.addView(cardContent)
+            card.setOnClickListener {
+                selectCalcMode(index)
+                dialog.dismiss()
+            }
+
+            val columnSpan = if(index == labels.lastIndex && labels.size % 2 == 1) 2 else 1
+            val params = GridLayout.LayoutParams(
+                GridLayout.spec(index / 2, 1),
+                GridLayout.spec(index % 2, columnSpan, 1f)
+            ).apply {
+                width = 0
+                height = dp(88)
+                setMargins(dp(4), dp(4), dp(4), dp(4))
+            }
+            grid.addView(card, params)
+        }
+
+        val maxHeight = (resources.displayMetrics.heightPixels * 0.64f).toInt()
+        scroll.layoutParams = ViewGroup.LayoutParams(
+            ViewGroup.LayoutParams.MATCH_PARENT,
+            maxHeight
+        )
+        dialog.show()
+    }
+
+    private fun selectCalcMode(index: Int){
+        val selectedMode = CalcMode.values().getOrNull(index) ?: return
+        mviewModel.calcModePos = index
+        mviewModel.calcMode = selectedMode
+        calcModeSetter()
+    }
+
+    private fun dp(value: Int): Int =
+        (value * resources.displayMetrics.density).toInt()
 
     private fun calcModeSetter(){
         if(mviewModel.calcMode == CalcMode.FIRSTMODE){
@@ -584,6 +758,8 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
         else if(mviewModel.calcMode == CalcMode.NINTHMODE){
             setCalcButtonsNinthMode()
         }
+
+        updateScientificModeButton()
 
         if(textexpression.text!!.isNotEmpty())
             evaluate_expr()
