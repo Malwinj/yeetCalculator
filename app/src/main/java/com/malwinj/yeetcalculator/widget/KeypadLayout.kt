@@ -24,7 +24,7 @@ import kotlin.math.min
  * A grid of keys that always fills the space it gets, on any screen. The size of a key and its text
  * follow from the size of a cell, and text that is still too wide is made smaller.
  *
- * Keys are round or a bit wider, or stretched to the width of the cell with app:keypadPill. Their fill is made from the
+ * Keys use compact rounded-rectangle tiles, or stretch to the width of the cell with app:keypadPill. Their fill is made from the
  * colors of the theme, and they get less round while they are pressed.
  */
 class KeypadLayout @JvmOverloads constructor(context: Context, attrs: AttributeSet? = null) : ViewGroup(context, attrs) {
@@ -81,8 +81,8 @@ class KeypadLayout @JvmOverloads constructor(context: Context, attrs: AttributeS
         if(params.role == PLAIN || key.height == 0) return
 
         params.animator?.cancel()
-        val round = min(key.width, key.height) / 2
-        params.animator = ValueAnimator.ofInt(key.cornerRadius.coerceAtMost(round), if(pressed) (round * 0.5f).toInt() else round).apply {
+        val round = (min(key.width, key.height) * 0.18f).toInt().coerceAtLeast(dp(7f).toInt())
+        params.animator = ValueAnimator.ofInt(key.cornerRadius.coerceAtMost(round), if(pressed) (round * 0.62f).toInt() else round).apply {
             duration = if(pressed) 90 else 260
             interpolator = DecelerateInterpolator()
             addUpdateListener { key.cornerRadius = it.animatedValue as Int }
@@ -190,7 +190,7 @@ class KeypadLayout @JvmOverloads constructor(context: Context, attrs: AttributeS
             if(key.iconSize != iconSize) key.iconSize = iconSize
         }
 
-        val round = min(keyWidth, keyHeight).toInt() / 2
+        val round = (min(keyWidth, keyHeight) * 0.18f).toInt().coerceAtLeast(dp(7f).toInt())
         if(params.role != PLAIN && params.animator?.isRunning != true && key.cornerRadius != round) key.cornerRadius = round
 
         key.measure(

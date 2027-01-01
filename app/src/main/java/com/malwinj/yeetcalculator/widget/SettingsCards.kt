@@ -21,6 +21,7 @@ class SettingsCards(private val list: RecyclerView) : RecyclerView.ItemDecoratio
     private val density = list.resources.displayMetrics.density
     private val cardColor = list.context.getThemeColor(R.attr.boxBackgroundColor)
     private val ripple = ColorStateList.valueOf(list.context.getThemeColor(R.attr.altRippleColor))
+    private val border = list.context.getThemeColor(R.attr.modeBorderColor)
 
     @SuppressLint("RestrictedApi")
     private fun preference(position: Int): Preference? {
@@ -37,12 +38,13 @@ class SettingsCards(private val list: RecyclerView) : RecyclerView.ItemDecoratio
         val position = parent.getChildAdapterPosition(view)
         if (!isInCard(position)) return
 
-        val large = 24 * density
-        val small = 5 * density
+        val large = 17 * density
+        val small = 3 * density
         val top = if (isInCard(position - 1)) small else large
         val bottom = if (isInCard(position + 1)) small else large
         val shape = GradientDrawable().apply {
             setColor(cardColor)
+            setStroke((1 * density).toInt().coerceAtLeast(1), border)
             cornerRadii = floatArrayOf(top, top, top, top, bottom, bottom, bottom, bottom)
         }
         // The app's own rows have several controls and are not a button as a whole

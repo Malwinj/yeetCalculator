@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.YeetCalculator" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.YeetCalculator" parent="Theme.Material3.Dark.NoActionBar">
         <item name="calcBackgroundDefault">@color/calc_bgdef</item>
         <item name="calendarBackgroundColor">@color/calenderbgcolor</item>
         <item name="altButtonBgColor">@color/altbuttonbgcolor</item>
@@ -184,7 +184,7 @@
     </style>
     <style name="CircularButtonOverlay" parent="">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">50%</item>
+        <item name="cornerSize">12dp</item>
     </style>
     <style name="ACButton" parent="CircularButton">
         <item name="layout_keyRole">operator</item>

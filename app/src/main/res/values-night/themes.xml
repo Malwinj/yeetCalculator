@@ -1,6 +1,6 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <style name="Theme.YeetCalculator" parent="Theme.Material3.DayNight.NoActionBar">
+    <style name="Theme.YeetCalculator" parent="Theme.Material3.Dark.NoActionBar">
         <item name="calcBackgroundDefault">@color/calc_bgdef</item>
         <item name="calendarBackgroundColor">@color/calenderbgcolor</item>
         <item name="altButtonBgColor">@color/altbuttonbgcolor</item>
@@ -16,16 +16,16 @@
         <item name="dangerColor">@color/danger</item>
         <item name="altIconColor">@color/alticoncolor</item>
         <item name="boxBackgroundColor">@color/boxbg</item>
-        <item name="calcButtonColor">@android:color/transparent</item>
+        <item name="calcButtonColor">@color/calcbutton_surface</item>
         <item name="calcButtonClickedColor">@color/calcbutton_clicked</item>
         <item name="altRippleColor">@color/altripple</item>
         <item name="acButtonColor">@color/ac</item>
-        <item name="acButtonDarkColor">@android:color/transparent</item>
+        <item name="acButtonDarkColor">@color/ac_dark</item>
         <item name="acButtonLightColor">@color/ac_light</item>
         <item name="darkViewColor">@color/darkview</item>
         <item name="darkCircleViewColor">@color/darkcircleview</item>
         <item name="darkViewArrowColor">@color/darkviewarrow</item>
-        <item name="numberButtonColor">@android:color/transparent</item>
+        <item name="numberButtonColor">@color/numberbutton_surface</item>
         <item name="numberButtonClickedColor">@color/numberbutton_clicked</item>
         <item name="equalsButtonColor">@color/eqbutton</item>
         <item name="equalsButtonClickedColor">@color/eqbutton_clicked</item>
@@ -58,10 +58,10 @@
         <item name="android:textColorHint">?attr/calcTextDefaultColor</item>
         <item name="hintTextColor">?attr/calcTextDefaultColor</item>
         <item name="android:textColor">?attr/calcTextDefaultColor</item>
-        <item name="boxCornerRadiusTopStart">100dp</item>
-        <item name="boxCornerRadiusTopEnd">100dp</item>
-        <item name="boxCornerRadiusBottomStart">100dp</item>
-        <item name="boxCornerRadiusBottomEnd">100dp</item>
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
         <item name="boxStrokeColor">@color/selector</item>
         <item name="boxStrokeWidth">0dp</item>
         <item name="boxStrokeWidthFocused">0dp</item>
@@ -74,10 +74,10 @@
         <item name="android:textColorHint">?attr/calcTextDefaultColor</item>
         <item name="hintTextColor">?attr/calcTextDefaultColor</item>
         <item name="android:textColor">?attr/calcTextDefaultColor</item>
-        <item name="boxCornerRadiusTopStart">100dp</item>
-        <item name="boxCornerRadiusTopEnd">100dp</item>
-        <item name="boxCornerRadiusBottomStart">100dp</item>
-        <item name="boxCornerRadiusBottomEnd">100dp</item>
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
         <item name="boxStrokeColor">@color/othselector</item>
         <item name="endIconMode">dropdown_menu</item>
         <item name="endIconDrawable">@drawable/dropdownicon</item>
@@ -148,7 +148,7 @@
     </style>
     <style name="CircularButtonOverlay" parent="">
         <item name="cornerFamily">rounded</item>
-        <item name="cornerSize">50%</item>
+        <item name="cornerSize">12dp</item>
     </style>
     <style name="ACButton" parent="CircularButton">
         <item name="layout_keyRole">operator</item>
@@ -198,10 +198,10 @@
         <item name="boxStrokeWidthFocused">0dp</item>
         <item name="boxStrokeColor">@android:color/transparent</item>
         <item name="boxBackgroundColor">?attr/boxBackgroundColor</item>
-        <item name="boxCornerRadiusTopStart">100dp</item>
-        <item name="boxCornerRadiusTopEnd">100dp</item>
-        <item name="boxCornerRadiusBottomStart">100dp</item>
-        <item name="boxCornerRadiusBottomEnd">100dp</item>
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
     </style>
     <style name="UnitConvTextField">
         <item name="android:textColorHint">?attr/disabledTextColor</item>
@@ -228,10 +228,10 @@
         <item name="boxBackgroundMode">outline</item>
         <item name="boxStrokeWidth">0dp</item>
         <item name="boxBackgroundColor">?attr/boxBackgroundColor</item>
-        <item name="boxCornerRadiusTopStart">100dp</item>
-        <item name="boxCornerRadiusTopEnd">100dp</item>
-        <item name="boxCornerRadiusBottomStart">100dp</item>
-        <item name="boxCornerRadiusBottomEnd">100dp</item>
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
     </style>
     <style name="UnitConvSearchLyt" parent="Widget.Material3.TextInputLayout.OutlinedBox">
         <item name="endIconDrawable">@drawable/close_circle</item>
@@ -246,10 +246,10 @@
         <item name="boxStrokeWidthFocused">0dp</item>
         <item name="boxStrokeColor">@android:color/transparent</item>
         <item name="boxBackgroundColor">?attr/boxBackgroundColor</item>
-        <item name="boxCornerRadiusTopStart">100dp</item>
-        <item name="boxCornerRadiusTopEnd">100dp</item>
-        <item name="boxCornerRadiusBottomStart">100dp</item>
-        <item name="boxCornerRadiusBottomEnd">100dp</item>
+        <item name="boxCornerRadiusTopStart">14dp</item>
+        <item name="boxCornerRadiusTopEnd">14dp</item>
+        <item name="boxCornerRadiusBottomStart">14dp</item>
+        <item name="boxCornerRadiusBottomEnd">14dp</item>
     </style>
     <style name="UnitConvSearchField" parent="UnitConvTextField">
         <item name="android:textAlignment">textEnd</item>

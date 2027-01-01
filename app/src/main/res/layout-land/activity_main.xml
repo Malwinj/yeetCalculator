@@ -5,6 +5,7 @@
     android:id="@+id/main"
     android:layout_width="match_parent"
     android:layout_height="match_parent"
+    android:background="?attr/calcBackgroundDefault"
     tools:context=".views.CalculatorActivity">
 
     <include
@@ -21,6 +22,10 @@
         android:layout_width="match_parent"
         android:layout_height="wrap_content"
         android:orientation="vertical"
+        android:layout_marginHorizontal="10dp"
+        android:layout_marginTop="6dp"
+        android:padding="12dp"
+        android:background="@drawable/calc_display_panel"
         app:layout_constraintTop_toBottomOf="@id/app_bar">
 
         <com.google.android.material.textview.MaterialTextView
@@ -76,6 +81,8 @@
         android:layout_width="match_parent"
         android:layout_height="50dp"
         android:paddingHorizontal="8dp"
+        android:paddingVertical="2dp"
+        android:background="@drawable/calc_function_panel"
         app:layout_constraintTop_toBottomOf="@id/textContainer"
         app:layout_constraintStart_toStartOf="parent"
         app:layout_constraintEnd_toEndOf="parent"
