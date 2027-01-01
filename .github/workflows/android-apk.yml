@@ -83,6 +83,9 @@ jobs:
     permissions:
       contents: write
     steps:
+      - name: Check out source for release notes
+        uses: actions/checkout@v4
+
       - name: Download optimized release APK
         uses: actions/download-artifact@v4
         with:
