@@ -1,35 +1,36 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
-    <!-- Tactical red and black palette: near-black surfaces with restrained red accents. -->
-    <color name="calc_bgdef">#000000</color>
-    <color name="calenderbgcolor">#000000</color>
-    <color name="altbuttonbgcolor">#080808</color>
-    <color name="altbuttontext">#D0D0D0</color>
-    <color name="altbuttonclicked">#242424</color>
-    <color name="calc_textdef">#FFFF5252</color>
-    <color name="eastereggTextColor">#FFFF5252</color>
-    <color name="modeborder">#80FF5252</color>
-    <color name="popupBG">#141414</color>
-    <color name="textres">#B0B0B0</color>
-    <color name="textexp">#F5F5F5</color>
-    <color name="altheader">#FFFF5252</color>
+    <!-- Deep black surfaces, charcoal keys and a precise crimson accent. -->
+    <color name="calc_bgdef">#050505</color>
+    <color name="calenderbgcolor">#090909</color>
+    <color name="altbuttonbgcolor">#171717</color>
+    <color name="altbuttontext">#F2F2F2</color>
+    <color name="altbuttonclicked">#303030</color>
+    <color name="calc_textdef">#FFFF4D4D</color>
+    <color name="modeborder">#66FF4545</color>
+    <color name="popupBG">#171717</color>
+    <color name="textres">#A6A6A6</color>
+    <color name="textexp">#FFFFFF</color>
+    <color name="altheader">#FFFF4D4D</color>
     <color name="danger">#FFFF5252</color>
-    <color name="alticoncolor">#FFFF5252</color>
-    <color name="boxbg">#101010</color>
-    <color name="calcbutton_surface">#181818</color>
-    <color name="calcbutton_clicked">#262626</color>
-    <color name="altripple">#663B1010</color>
-    <color name="ac">#202020</color>
-    <color name="ac_dark">#202020</color>
-    <color name="ac_light">#FFFF5252</color>
-    <color name="darkview">#080808</color>
-    <color name="darkcircleview">#080808</color>
-    <color name="darkviewarrow">#FFFF5252</color>
-    <color name="numberbutton_surface">#141414</color>
-    <color name="numberbutton_clicked">#262626</color>
-    <color name="eqbutton">#B71C1C</color>
-    <color name="eqbutton_clicked">#E53935</color>
+    <color name="alticoncolor">#FFFF4D4D</color>
+    <color name="boxbg">#111111</color>
+    <color name="calcbutton_surface">#1C1C1C</color>
+    <color name="calcbutton_clicked">#351719</color>
+    <color name="altripple">#66FF4545</color>
+    <color name="ac">#242424</color>
+    <color name="ac_dark">#321113</color>
+    <color name="ac_light">#FFFF6666</color>
+    <color name="darkview">#0B0B0B</color>
+    <color name="darkcircleview">#181818</color>
+    <color name="darkviewarrow">#FFFF4D4D</color>
+    <color name="numberbutton_surface">#181818</color>
+    <color name="numberbutton_clicked">#303030</color>
+    <color name="operatorbutton_surface">#321316</color>
+    <color name="operatorbutton_text">#FFFF7777</color>
+    <color name="eqbutton">#E52B32</color>
+    <color name="eqbutton_clicked">#FF4D55</color>
     <color name="eqbuttonText">#FFFFFF</color>
-    <color name="tabnotselected">#B0B0B0</color>
-    <color name="tabselected">#FFFF5252</color>
+    <color name="tabnotselected">#A6A6A6</color>
+    <color name="tabselected">#FFFF4D4D</color>
 </resources>

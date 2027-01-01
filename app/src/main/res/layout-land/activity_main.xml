@@ -294,7 +294,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/nunitosans"
-                style="@style/SpecialButtons"
+                style="@style/OperatorButton"
                 android:text="@string/dividetext"
                 android:textSize="18sp" />
 
@@ -369,7 +369,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/nunitosans"
-                style="@style/SpecialButtons"
+                style="@style/OperatorButton"
                 android:text="@string/mulop"
                 android:textSize="18sp" />
 
@@ -444,7 +444,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/nunitosans"
-                style="@style/SpecialButtons"
+                style="@style/OperatorButton"
                 android:text="@string/minusop"
                 android:textSize="18sp" />
 
@@ -519,7 +519,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/nunitosans"
-                style="@style/SpecialButtons"
+                style="@style/OperatorButton"
                 android:text="@string/plusop"
                 android:textSize="18sp" />
 
@@ -528,7 +528,7 @@
                 android:layout_width="match_parent"
                 android:layout_height="wrap_content"
                 android:fontFamily="@font/nunitosans"
-                style="@style/SpecialButtons"
+                style="@style/OperatorButton"
                         android:gravity="center"
                         android:minWidth="0dp"
                         android:minHeight="0dp"

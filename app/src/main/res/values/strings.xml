@@ -1,9 +1,7 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">yeetCalculator</string>
-    <string name="VERSION_NUM" translatable="false">1.0.1</string>
     <string name="app_version_summary">Version %1$s · build %2$d</string>
-    <string name="eastereggtoast">Congratulations, Now you are a Gigachad!</string>
     <string name="ac_buttontext">AC</string>
     <string name="backspacebt_text" translatable="false">\u232b</string>
     <string name="percent_bttext" translatable="false">%</string>

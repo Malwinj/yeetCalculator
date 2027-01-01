@@ -25,6 +25,7 @@
 
     <Preference
         android:key="versionpref"
+        android:selectable="false"
         app:title="@string/appversiontitle"
         app:icon="@drawable/round_info_24">
     </Preference>

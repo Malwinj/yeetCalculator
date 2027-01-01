@@ -32,7 +32,9 @@
         <item name="equalsButtonTextColor">@color/eqbuttonText</item>
         <item name="tabNotSelectedColor">@color/tabnotselected</item>
         <item name="tabSelectedColor">@color/tabselected</item>
-        <item name="colorPrimary">?attr/calcBackgroundDefault</item>
+        <item name="colorPrimary">?attr/calcTextDefaultColor</item>
+        <item name="colorSecondary">?attr/calcTextDefaultColor</item>
+        <item name="colorTertiary">?attr/calcTextDefaultColor</item>
         <item name="colorSurface">?attr/calcBackgroundDefault</item>
         <item name="android:navigationBarColor">?attr/darkViewColor</item>
         <item name="android:statusBarColor">?attr/calcBackgroundDefault</item>
@@ -112,7 +114,7 @@
         <item name="android:layout_marginTop">10dp</item>
         <item name="android:layout_marginStart">5dp</item>
         <item name="android:layout_height">60dp</item>
-        <item name="android:textSize">55sp</item>
+        <item name="android:textSize">48sp</item>
         <item name="android:textColor">?attr/textExpressionColor</item>
         <item name="android:background">@android:color/transparent</item>
         <item name="android:inputType">textNoSuggestions</item>
@@ -151,14 +153,24 @@
     <style name="ACButton" parent="CircularButton">
         <item name="layout_keyRole">operator</item>
         <item name="backgroundTint">?attr/acButtonDarkColor</item>
-        <item name="rippleColor">?attr/acButtonColor</item>
+        <item name="rippleColor">?attr/acButtonLightColor</item>
         <item name="android:textColor">?attr/acButtonLightColor</item>
+        <item name="strokeColor">?attr/modeBorderColor</item>
+        <item name="strokeWidth">1dp</item>
     </style>
     <style name="SpecialButtons" parent="CircularButton">
         <item name="layout_keyRole">operator</item>
         <item name="backgroundTint">?attr/calcButtonColor</item>
         <item name="rippleColor">?attr/calcButtonClickedColor</item>
         <item name="android:textColor">?attr/calcTextDefaultColor</item>
+    </style>
+    <style name="OperatorButton" parent="CircularButton">
+        <item name="layout_keyRole">operator</item>
+        <item name="backgroundTint">@color/operatorbutton_surface</item>
+        <item name="rippleColor">?attr/altRippleColor</item>
+        <item name="android:textColor">@color/operatorbutton_text</item>
+        <item name="strokeColor">?attr/modeBorderColor</item>
+        <item name="strokeWidth">1dp</item>
     </style>
     <style name="NumberButton" parent="CircularButton">
         <item name="layout_keyRole">number</item>

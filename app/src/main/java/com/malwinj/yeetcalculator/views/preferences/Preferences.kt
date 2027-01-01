@@ -7,14 +7,11 @@ import android.view.View
 import android.view.ViewGroup
 import androidx.lifecycle.MutableLiveData
 import androidx.lifecycle.Observer
-import androidx.lifecycle.ViewModelProvider
 import androidx.preference.Preference
 import androidx.preference.PreferenceFragmentCompat
 import com.malwinj.yeetcalculator.R
 import com.malwinj.yeetcalculator.component.SharedPrefs
-import com.malwinj.yeetcalculator.dialogs.showEasterEggDialog
 import com.malwinj.yeetcalculator.floating.FloatingCalcActivity
-import com.malwinj.yeetcalculator.models.EasterEggViewModel
 import com.malwinj.yeetcalculator.views.SettingsActivity
 import com.malwinj.yeetcalculator.utils.showOpenSourceLicenses
 
@@ -302,13 +299,9 @@ class DateHistoryPreferenceFragment : PreferenceFragmentCompat(){
 
 
 class AboutPreferenceFragment : PreferenceFragmentCompat() {
-    private lateinit var mViewModel: EasterEggViewModel
-
     override fun onCreatePreferences(savedInstanceState: Bundle?, rootKey: String?) {
         preferenceManager.sharedPreferencesName = SharedPrefs.PREF_NAME
         setPreferencesFromResource(R.xml.aboutpref, rootKey)
-
-        mViewModel = ViewModelProvider(((activity as? SettingsActivity)!!))[EasterEggViewModel::class.java]
 
         @Suppress("DEPRECATION")
         val installedVersion = requireContext().packageManager.getPackageInfo(requireContext().packageName, 0)
@@ -332,11 +325,6 @@ class AboutPreferenceFragment : PreferenceFragmentCompat() {
             true
         }
 
-        val verionPref = findPreference<Preference>("versionpref")
-        verionPref?.setOnPreferenceClickListener {
-            mViewModel.clickCount.value = mViewModel.clickCount.value?.plus(1)
-            true
-        }
     }
 
     override fun onViewCreated(view: View, savedInstanceState: Bundle?) {
@@ -344,12 +332,6 @@ class AboutPreferenceFragment : PreferenceFragmentCompat() {
         val title = requireContext().getString(R.string.abouttitle)
         (activity as? SettingsActivity)?.setTitle(title)
 
-        mViewModel.clickCount.observe(viewLifecycleOwner) { newValue ->
-            if (newValue == 5) {
-                mViewModel.clickCount.value = 0
-                showEasterEggDialog(requireContext())
-            }
-        }
     }
 
     override fun onCreateView(
