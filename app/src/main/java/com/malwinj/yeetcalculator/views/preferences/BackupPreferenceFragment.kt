@@ -47,7 +47,7 @@ class BackupPreferenceFragment : PreferenceFragmentCompat() {
         setPreferencesFromResource(R.xml.backuppref, rootKey)
 
         findPreference<Preference>("backupsave")?.setOnPreferenceClickListener {
-            saveFile.launch("yetCalc-${LocalDate.now()}.json")
+            saveFile.launch("yeetCalculator-${LocalDate.now()}.json")
             true
         }
 
