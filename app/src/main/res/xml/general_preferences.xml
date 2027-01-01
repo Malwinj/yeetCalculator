@@ -1,0 +1,34 @@
+<?xml version="1.0" encoding="utf-8"?>
+<androidx.preference.PreferenceScreen xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <PreferenceCategory app:title="@string/pref_category_window">
+        <androidx.preference.Preference
+            android:key="prefmode"
+            app:icon="@drawable/outline_home_24"
+            android:title="@string/prefmodetitle"
+            android:summary="@string/prefmodesubtext" />
+
+        <Preference
+            android:key="floating"
+            app:icon="@drawable/round_picture_in_picture_24"
+            android:title="@string/floating_title"
+            android:summary="@string/floating_summary" />
+    </PreferenceCategory>
+
+    <PreferenceCategory app:title="@string/pref_category_input">
+        <SwitchPreferenceCompat
+            android:key="auto_parentheses_completion"
+            app:title="@string/auto_parentheses_title"
+            app:summary="@string/auto_parentheses_summary"
+            android:defaultValue="true" />
+
+        <SwitchPreferenceCompat
+            android:key="hapticfdkey"
+            app:icon="@drawable/round_vibration_24"
+            android:title="@string/hapticfeedbacktitle"
+            android:defaultValue="true"
+            android:summary="@string/hapticfeedbacksubtext" />
+    </PreferenceCategory>
+
+</androidx.preference.PreferenceScreen>

@@ -1,0 +1,7 @@
+Independent yeetCalculator release.
+
+- New black and red interface.
+- Added Cartesian, implicit, parametric and polar graphing.
+- Improved graph editing, panning and pinch-to-zoom.
+- Updated About screen with the app version and build number.
+- Streamlined the offline scientific calculator and unit converter.

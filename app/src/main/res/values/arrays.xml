@@ -1,0 +1,13 @@
+<resources>
+
+    <string-array name="calcmode_array">
+        <item>Basic</item>
+        <item>Powers</item>
+        <item>Inverse</item>
+        <item>Hyperbolic</item>
+        <item>Inv. hyperbolic</item>
+        <item>Calculus</item>
+        <item>Discrete</item>
+        <item>Statistics</item>
+        <item>Special</item>
+    </string-array></resources>

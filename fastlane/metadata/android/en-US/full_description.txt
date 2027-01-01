@@ -1,0 +1,25 @@
+yeetCalculator is a lightweight, offline-first calculator for Android.
+
+<b>Calculator</b>
+- Basic arithmetic with live results and calculation history.
+- Scientific functions including trigonometric and hyperbolic functions, roots, powers, factorials, logarithms and constants.
+- Permutations, combinations, numerical integration and differentiation, equation solving, summations, products, statistics and special functions.
+- Exact arithmetic and fractions where supported, with configurable result precision and angle modes.
+
+<b>Graphing</b>
+- Plot Cartesian, implicit, parametric and polar curves, with multi-curve editing, pan and pinch zoom.
+
+<b>Unit converter</b>
+- Offline conversion for measurement groups, including length, area, volume, mass, time and more.
+- Ingredient volume-to-weight conversion.
+- Add, edit and remove your own units.
+
+<b>Date &amp; time</b>
+- Calculate the duration between dates and add or subtract durations.
+- Compare times across world time zones.
+
+<b>Other features</b>
+- Optional floating calculator with its own Quick Settings tile.
+- Local backup and restore.
+
+The app uses one fixed black theme with red accents and English app resources. It does not include Programmer mode or currency conversion and does not request Internet access. Supported versions: Android 9 and newer.

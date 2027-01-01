@@ -1,0 +1,14 @@
+yeetCalculator — third-party notices
+
+Application and calculation engine
+The application and adapted calculation-engine code are distributed under the BSD 3-Clause License. The full license text and required copyright notices are in BSD-3-Clause.txt and the repository's LICENSE file.
+Copyright (c) 2026, Yet-Zio.
+Copyright (c) 2027, Yet-Zio.
+
+Third-party components
+This application uses open-source components including Kotlin, kotlinx.coroutines, AndroidX (Activity, AppCompat, Core, ConstraintLayout, Fragment, Lifecycle, Preference and RecyclerView), Material Components for Android, and Gson. These components are distributed under the Apache License, Version 2.0. The complete license text is provided in Apache-2.0.txt.
+
+Font
+Nunito Sans is distributed under the SIL Open Font License, Version 1.1. Its full license text is provided in OFL.txt. Copyright 2016 The Nunito Sans Project Authors (https://github.com/Fonthausen/NunitoSans).
+
+The licenses above are included for offline access. Individual component license information is provided in the corresponding bundled license files.

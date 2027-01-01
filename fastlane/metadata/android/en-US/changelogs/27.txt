@@ -1,0 +1,3 @@
+Version 1.0.1
+- Move the internal Kotlin package to com.malwinj.yeetcalculator.
+- Keep the installed app ID unchanged so existing installations can upgrade.
