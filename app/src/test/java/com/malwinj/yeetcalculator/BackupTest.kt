@@ -16,7 +16,7 @@ class BackupTest {
     private fun format(startMode: String = "Calculator") = BackupFormat(names.mapValues { (_, values) -> values.mapValues { if (it.value == "Calculator") startMode else it.value } })
     private val english = format()
 
-    private fun settings(json: String) = english.read("""{"app":"yetCalc","format":1,"settings":{$json}}""")!!.settings
+    private fun settings(json: String) = english.read("""{"app":"com.malwinj.yeetcalculator","format":1,"settings":{$json}}""")!!.settings
 
     @Test
     fun keepsSupportedSettingsPinsAndHistory() {
@@ -69,14 +69,22 @@ class BackupTest {
     @Test
     fun rejectsOtherFiles() {
         for (text in listOf(
-            "", "hello", "[]", "{}", "null", """{"app":"yetCalc""",
-            """{"app":"other","format":1,"settings":{}}""",
-            """{"app":"yetCalc","format":2,"settings":{}}""",
-            """{"app":"yetCalc","format":1}""",
-            """{"app":"yetCalc","format":1,"settings":{},"history":[{"time":"x"}]}"""
+            "", "hello", "[]", "{}", "null", """{"app":"com.malwinj.yeetcalculator""",
+            """{"app":"external","settings":{}}""",
+            """{"app":"com.malwinj.yeetcalculator","format":2,"settings":{}}""",
+            """{"app":"com.malwinj.yeetcalculator","format":1}""",
+            """{"app":"com.malwinj.yeetcalculator","format":1,"settings":{},"history":[{"time":"x"}]}"""
         )) {
             assertNull(text, english.read(text))
         }
+    }
+
+
+    @Test
+    fun readsStructurallyValidBackupsRegardlessOfAppMarker() {
+        // Older exports carry a previous app marker; the validated format and fields are what matter.
+        val text = """{"app":"external","format":1,"settings":{}}"""
+        assertEquals(emptyMap<String, Any>(), english.read(text)!!.settings)
     }
 
     @Test
