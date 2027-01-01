@@ -46,7 +46,7 @@ class SettingsCards(private val list: RecyclerView) : RecyclerView.ItemDecoratio
             cornerRadii = floatArrayOf(top, top, top, top, bottom, bottom, bottom, bottom)
         }
         // The app's own rows have several controls and are not a button as a whole
-        val isButton = preference(position)?.let { it.isSelectable && (it is HelpRow || !it.javaClass.name.startsWith("yetzio")) } == true
+        val isButton = preference(position)?.let { it.isSelectable && (it is HelpRow || !it.javaClass.name.startsWith("com.malwinj.yeetcalculator")) } == true
         view.background = if (isButton) RippleDrawable(ripple, shape, null) else shape
         outRect.bottom = (2 * density).toInt()
     }
