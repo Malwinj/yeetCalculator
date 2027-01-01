@@ -1,0 +1,11 @@
+yeetCalculator 1.0.2
+
+- Reworked scientific navigation into a dedicated picker with all nine function groups, full category names and short descriptions.
+- Added a dedicated variable-symbol picker.
+- Switched to a pure-black interface with high-contrast red accents for dim environments and low screen brightness.
+- Removed the thick red stripe from the result panel.
+- Long-press the displayed result to copy its full-precision value.
+- Improved history list updates and kept the newest entry in view.
+- Updated the About page, in-app Help, repository documentation and store listing.
+
+The attached CI APK is signed with the debug key for testing and sideloading. Use a private release key before distributing a production build or publishing to an app store.

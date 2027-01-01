@@ -20,12 +20,12 @@
 1. What can the calculator do?
 
     It supports basic arithmetic, exact fractions where possible, scientific functions, constants, variables, live results and calculation history.
-    The scientific keypad has nine function pages. Use the 1ST–9TH selector to switch pages.
+    The scientific keypad has nine function groups. Tap the numbered category header above the keypad to open the Scientific functions picker, then choose a group. The picker shows full category names and short descriptions. Switching groups keeps your current expression.
 
 2. What is on the scientific keypad's different pages?
 
-    The first pages include roots, powers, factorials, trigonometric and inverse trigonometric functions, logarithms, exponentials, absolute value, and hyperbolic and inverse hyperbolic functions.
-    Later pages include permutations and combinations, numerical integration and differentiation, equation solving, sums, products, averages, variance, standard deviation, and special functions such as gamma and error functions.
+    The groups cover roots, trigonometry, powers, inverse and reciprocal functions, logarithms, exponentials, hyperbolic functions, calculus, discrete mathematics, statistics and special functions.
+    The later groups include permutations and combinations, numerical integration and differentiation, equation solving, sums, products, averages, variance and standard deviation, as well as gamma and error functions.
     Some operations insert a template with arguments to fill in. For example, integration uses `int(expr, arg, from, to)`, and equation solving uses `solve(expr, arg, from, to)`.
 
 3. Are results exact?
@@ -66,6 +66,10 @@
 11. Do I have to type × in expressions such as 4(5) or 2pi?
 
     No. 4(5), (2)(3), 2pi and 2sin(30) use implicit multiplication.
+
+12. How do I copy a result?
+
+    Long press the displayed result to copy it. After pressing =, the copied value uses the full stored precision rather than just the rounded value shown on screen.
 
 ## Graphs
 
@@ -128,4 +132,3 @@
 
     Add the Floating calculator tile to Quick Settings, or open it from Settings > General. Android requires the Display over other apps permission for this feature.
     yeetCalculator asks for that permission when you first open the floating calculator and uses it only for the floating window.
-

@@ -74,3 +74,39 @@ jobs:
             app/build/reports/lint-results-release.sarif
           if-no-files-found: ignore
           retention-days: 14
+
+  publish-release:
+    name: Publish yeetCalculator 1.0.2 release
+    needs: build
+    if: github.event_name == 'push' && github.ref == 'refs/heads/main' && github.event.head_commit.message == 'Prepare yeetCalculator v1.0.2 release'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+    steps:
+      - name: Download optimized release APK
+        uses: actions/download-artifact@v4
+        with:
+          name: yeetCalculator-optimized-release-apk
+          path: release-assets
+
+      - name: Name release APK
+        shell: bash
+        run: |
+          set -euo pipefail
+          apk="$(find release-assets -type f -name '*.apk' -print -quit)"
+          test -n "$apk"
+          cp "$apk" release-assets/yeetCalculator-1.0.2.apk
+
+      - name: Create GitHub Release
+        uses: softprops/action-gh-release@v2
+        with:
+          tag_name: v1.0.2
+          target_commitish: ${{ github.sha }}
+          name: yeetCalculator 1.0.2
+          body_path: fastlane/metadata/android/en-US/changelogs/28.txt
+          files: release-assets/yeetCalculator-1.0.2.apk
+          fail_on_unmatched_files: true
+          draft: false
+          prerelease: false
+        env:
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}

@@ -2,27 +2,29 @@
 
 ## Product scope
 
-yeetCalculator is an offline-first Android calculator. The current build keeps the scientific calculator, graphing, measurement conversion, ingredients and custom units, date arithmetic, world time zones, calculation history, local backups and the optional floating calculator.
+yeetCalculator is a lightweight, offline-first Android calculator. The current app includes scientific calculation, graphing, measurement and ingredient conversion, date arithmetic, world time zones, calculation history, local backups and an optional floating calculator.
 
-Programmer mode, currency conversion, user-selectable themes, network-dependent functions and 3D graph surfaces are not part of this build.
+Programmer mode, currency conversion, network-dependent functions and 3D graph surfaces are not part of this build.
 
 ## Android and packaging
 
-- Application ID: `com.malwinj.yeetcalculator`.
-- Android namespace and installed application ID: `com.malwinj.yeetcalculator`.
-- Minimum SDK: 28 (Android 9). Android 11 remains supported.
+- Application ID and Kotlin namespace: `com.malwinj.yeetcalculator`.
+- Minimum SDK: 28 (Android 9); Android 11 compatibility is maintained.
 - Target SDK: 37.
-- English-only resources and a fixed graphite theme with electric-lime accents.
+- Current release: 1.0.2 (version code 28).
+- English-only app resources.
+- Fixed pure-black interface with high-contrast red accents; no theme switcher.
 - The manifest does not request Internet or network-state access.
-- Release builds enable R8 and resource shrinking. The CI release artifact is debug-key signed for sideload testing, not public distribution.
+- Release builds enable R8 and resource shrinking.
+- CI release artifacts are signed with the debug key for sideload testing only. Use a private release key for public distribution.
 
 ## Lightweight build choices
 
-- Removed obsolete programmer and currency features and their dedicated persistence/UI code.
-- Removed unused calculation-engine and UI dependencies from the build.
-- Keeps Gson for local backup serialization.
-- Keeps the bundled offline help and open-source license viewer.
+- Keep dependencies limited to the AndroidX and Material components used by the app, coroutines and Gson for local backup serialization.
+- Keep the calculator engine and graphing features local; no network service is required.
+- Keep bundled help and third-party license information available offline.
 - CI runs Android Lint, JVM unit tests and debug/release APK builds.
+- The release workflow creates a version tag and GitHub Release only after the matching main-branch build succeeds.
 
 ## Licensing
 

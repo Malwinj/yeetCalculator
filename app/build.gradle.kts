@@ -35,8 +35,8 @@ android {
         applicationId = "com.malwinj.yeetcalculator"
         minSdk = 28
         targetSdk = 37
-        versionCode = 27
-        versionName = "1.0.1"
+        versionCode = 28
+        versionName = "1.0.2"
 
         // The app is intentionally English-only; avoid bundling library translations.
         androidResources.localeFilters += listOf("en")
@@ -50,7 +50,7 @@ android {
             isMinifyEnabled = true
             isShrinkResources = true
 
-            // This optimized APK is for personal sideload testing, not store publication.
+            // This optimized APK is for personal sideload testing, not public distribution.
             // Replace this with a private release key before distributing a public release.
             signingConfig = signingConfigs.getByName("debug")
 

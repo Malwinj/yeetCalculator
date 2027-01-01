@@ -1,6 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <resources>
     <string name="app_name" translatable="false">yeetCalculator</string>
+    <string name="about_app_title">Offline-first scientific calculator</string>
+    <string name="about_app_summary">Scientific calculations, graphing, unit conversion and date &amp; time tools in a lightweight app. A pure-black background and clear red controls keep the interface legible in dim environments.</string>
     <string name="scientific_page_picker_title">Scientific functions</string>
     <string name="scientific_page_picker_hint">Choose a function group. Your current expression stays in place.</string>
     <string name="scientific_page_picker_description">Choose a scientific function group</string>
@@ -470,9 +472,8 @@
     </string-array>
     <string name="default_vartext" translatable="false">x</string>
     <string name="calculator">Calculator</string>
-    <string name="back_nin_naction">Northern\nLights</string>
     <string name="viewsourcetitle">View Source Code</string>
-    <string name="interestedinsource">Interested in contributing?</string>
+    <string name="interestedinsource">Browse the source code and project history on GitHub.</string>
     <string name="osslicenses">Open source licenses</string>
     <string name="appversiontitle">App version</string>
     <string name="precisiontitle">Precision</string>

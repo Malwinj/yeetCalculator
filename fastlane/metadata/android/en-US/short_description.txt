@@ -1,1 +1,1 @@
-Offline scientific calculator, unit converter and date/time tools.
+Offline calculator with scientific functions, graphing and unit/date tools.
