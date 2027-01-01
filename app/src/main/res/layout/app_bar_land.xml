@@ -36,7 +36,7 @@
 
     <com.google.android.material.button.MaterialButton
             android:id="@+id/floatingWindowButton"
-            android:layout_width="46dp"
+            android:layout_width="50dp"
             android:layout_height="50dp"
             android:layout_gravity="end"
             style="@style/CircularButton"
