@@ -171,6 +171,7 @@
     <string name="date_hours_hint">hours</string>
     <string name="date_minutes_hint">minutes</string>
     <string name="history_resize">Drag to adjust visible history height</string>
+    <string name="copy_result_hint">Long press to copy the exact result</string>
     <string name="spacetext">space</string>
     <string name="spacechar" translatable="false">" "</string>
     <string name="alphabets" translatable="false">a,b,c,d,e,f,g,h,i,j,k,l,m,n,o,p,q,r,s,t,u,v,w,x,y,z,A,B,C,D,E,F,G,H,I,J,K,L,M,N,O,P,Q,R,S,T,U,V,W,X,Y,Z</string>

@@ -45,6 +45,7 @@ import com.malwinj.yeetcalculator.enums.CalcMode
 import com.malwinj.yeetcalculator.models.CalcViewModel
 import com.malwinj.yeetcalculator.adapters.InlineHistoryAdapter
 import com.malwinj.yeetcalculator.floating.FloatingCalcActivity
+import com.malwinj.yeetcalculator.utils.copyToClipboard
 import com.malwinj.yeetcalculator.utils.getScreenOrientation
 import com.malwinj.yeetcalculator.utils.hideLayoutWithAnimationF
 import com.malwinj.yeetcalculator.utils.setVibOnClick
@@ -197,6 +198,19 @@ class CalculatorActivity : CalcBaseActivity(), View.OnClickListener {
 
         textres = findViewById(R.id.textres)
         setupDisplay(textexpression, textres)
+        textres.tooltipText = getString(R.string.copy_result_hint)
+        textres.setOnLongClickListener {
+            val currentExpression = textexpression.text?.toString()
+            val valueToCopy = if (currentExpression == mviewModel.lastResult) {
+                mviewModel.lastPreciseResult
+            } else {
+                result.takeIf { it.isNotBlank() }
+            }
+            valueToCopy?.takeIf { it.isNotBlank() }?.let {
+                copyToClipboard(it)
+                true
+            } ?: false
+        }
         setupInlineHistory()
 
         if(getScreenOrientation(applicationContext) == Configuration.ORIENTATION_PORTRAIT){
