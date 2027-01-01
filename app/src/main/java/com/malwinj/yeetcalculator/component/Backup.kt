@@ -10,7 +10,7 @@ import com.google.gson.JsonParser
 import com.malwinj.yeetcalculator.enums.UnitType
 import com.malwinj.yeetcalculator.models.HistoryItem
 
-private const val APP = "yetCalc"
+private const val APP = "com.malwinj.yeetcalculator"
 private const val FORMAT = 1
 
 private val SWITCHES = listOf(
@@ -75,7 +75,7 @@ class BackupFormat(private val names: Map<String, Map<String, String>>) {
 
     fun read(text: String): Backup? = try {
         val root = JsonParser.parseString(text).asJsonObject
-        if (root["app"].asString != APP || root["format"].asInt != FORMAT) null
+        if (root["format"].asInt != FORMAT) null
         else {
             val settings = readSettings(root["settings"].asJsonObject)
             Backup(settings, readPins(root["pins"], customUnits(settings)), root["history"]?.let(::readHistory))
